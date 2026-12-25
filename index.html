@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="VIDYORA - Your Personal Learning Universe">
+
+    <title>VIDYORA | Your Personal Learning Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">V</div>
+            <div>
+                <h2>VIDYORA</h2>
+                <span>Learning Universe</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-view="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-view="planner">
+                <span>▦</span> Study Planner
+            </button>
+
+            <button class="nav-link" data-view="calendar">
+                <span>▣</span> Calendar
+            </button>
+
+            <button class="nav-link" data-view="timetable">
+                <span>◷</span> Timetable
+            </button>
+
+            <button class="nav-link" data-view="notes">
+                <span>▤</span> My Notes
+            </button>
+
+            <button class="nav-link" data-view="assistant">
+                <span>✧</span> Smart Assistant
+            </button>
+
+            <div class="sidebar-label">LEARNING CENTER</div>
+
+            <button class="nav-link" data-view="library">
+                <span>▥</span> Learning Library
+            </button>
+
+            <button class="nav-link" data-view="quiz">
+                <span>✎</span> Quiz Center
+            </button>
+
+            <button class="nav-link" data-view="labs">
+                <span>⚗</span> Virtual Labs
+            </button>
+
+            <div class="sidebar-label">PERSONAL</div>
+
+            <button class="nav-link" data-view="analytics">
+                <span>◫</span> Analytics
+            </button>
+
+            <button class="nav-link" data-view="profile">
+                <span>◎</span> My Profile
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="avatar">S</div>
+                <div>
+                    <strong id="sidebarUser">Student</strong>
+                    <span>Learning Member</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="menuToggle" class="icon-button">
+                    ☰
+                </button>
+
+                <div>
+                    <p class="topbar-subtitle">YOUR PERSONAL LEARNING SPACE</p>
+                    <h3 id="pageTitle">Dashboard</h3>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button id="themeToggle" class="icon-button"
+                    title="Change theme">
+                    ◐
+                </button>
+
+                <button id="notificationButton" class="icon-button"
+                    title="Notifications">
+                    ♧
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT SECTIONS -->
+        <div class="page-content">
+
+
+            <!-- DASHBOARD -->
+            <section class="view active" id="dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">WELCOME TO VIDYORA</p>
+                        <h1>Learn. Explore. <span>Achieve.</span></h1>
+                        <p>
+                            Your journey towards smarter learning
+                            starts here.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration">✦</div>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>📚</span>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                        <small>Your study activities</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>✓</span>
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                        <small>Tasks completed</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>📝</span>
+                        <p>Total Notes</p>
+                        <h2 id="totalNotes">0</h2>
+                        <small>Your saved notes</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>🏆</span>
+                        <p>Quiz Score</p>
+                        <h2 id="quizScore">0</h2>
+                        <small>Points earned</small>
+                    </article>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Today's Tasks</h3>
+                                <p>Your daily study goals</p>
+                            </div>
+
+                            <button class="text-button"
+                                data-goto="planner">
+                                View All →
+                            </button>
+                        </div>
+
+                        <div id="dashboardTasks" class="task-list">
+                            <p class="empty-state">
+                                Your tasks will appear here.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Daily Progress</h3>
+                                <p>Keep moving forward</p>
+                            </div>
+                        </div>
+
+                        <div class="progress-circle"
+                            id="progressCircle">
+
+                            <div>
+                                <strong id="progressPercent">0%</strong>
+                                <small>Completed</small>
+                            </div>
+
+                        </div>
+
+                        <p class="progress-caption">
+                            Every small step counts!
+                        </p>
+                    </article>
+
+                </div>
+
+
+                <article class="panel quick-access">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Access</h3>
+                            <p>Continue your learning journey</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-grid">
+
+                        <button data-goto="notes">
+                            <span>📝</span>
+                            <strong>My Notes</strong>
+                        </button>
+
+                        <button data-goto="quiz">
+                            <span>✏️</span>
+                            <strong>Take a Quiz</strong>
+                        </button>
+
+                        <button data-goto="labs">
+                            <span>🔬</span>
+                            <strong>Explore Labs</strong>
+                        </button>
+
+                        <button data-goto="assistant">
+                            <span>✧</span>
+                            <strong>Study Assistant</strong>
+                        </button>
+
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- STUDY PLANNER -->
+            <section class="view" id="planner">
+
+                <div class="section-heading">
+                    <p class="eyebrow">STAY ORGANIZED</p>
+                    <h1>Study Planner</h1>
+                    <p>Plan your work and achieve your goals.</p>
+                </div>
+
+                <article class="panel">
+
+                    <h3>Add New Task</h3>
+
+                    <form id="taskForm">
+
+                        <input type="text" id="taskInput"
+                            placeholder="Enter your study task..."
+                            required>
+
+                        <select id="taskPriority">
+                            <option value="Low">Low Priority</option>
+                            <option value="Medium" selected>Medium Priority</option>
+                            <option value="High">High Priority</option>
+                        </select>
+
+                        <input type="date" id="taskDate" required>
+
+                        <button type="submit" class="primary-button">
+                            + Add Task
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>My Tasks</h3>
+                        <span id="taskCount">0 tasks</span>
+                    </div>
+
+                    <div id="plannerTasks" class="task-list"></div>
+                </article>
+
+            </section>
+
+
+            <!-- CALENDAR -->
+            <section class="view" id="calendar">
+
+                <div class="section-heading">
+                    <p class="eyebrow">PLAN YOUR DAYS</p>
+                    <h1>Calendar</h1>
+                    <p>Organize your important dates and events.</p>
+                </div>
+
+                <article class="panel">
+
+                    <div class="calendar-header">
+                        <button id="previousMonth">←</button>
+                        <h3 id="calendarMonth"></h3>
+                        <button id="nextMonth">→</button>
+                    </div>
+
+                    <div class="calendar-grid"
+                        id="calendarGrid"></div>
+
+                </article>
+
+                <article class="panel">
+                    <h3>Add Calendar Event</h3>
+
+                    <form id="eventForm">
+                        <input type="text" id="eventTitle"
+                            placeholder="Event name" required>
+
+                        <input type="date" id="eventDate" required>
+
+                        <button class="primary-button" type="submit">
+                            Add Event
+                        </button>
+                    </form>
+
+                    <div id="calendarEvents"></div>
+                </article>
+
+            </section>
+
+
+            <!-- TIMETABLE -->
+            <section class="view" id="timetable">
+
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR DAILY ROUTINE</p>
+                    <h1>Study Timetable</h1>
+                    <p>Create a routine that works for you.</p>
+                </div>
+
+                <article class="panel">
+                    <h3>Add Study Session</h3>
+
+                    <form id="timetableForm">
+
+                        <input type="text" id="subjectInput"
+                            placeholder="Subject name" required>
+
+                        <select id="dayInput">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+
+                        <input type="time" id="startTime" required>
+                        <input type="time" id="endTime" required>
+
+                        <button class="primary-button" type="submit">
+                            Add Session
+                        </button>
+
+                    </form>
+                </article>
+
+                <article class="panel">
+                    <div id="timetableList"></div>
+                </article>
+
+            </section>
+
+
+            <!-- NOTES -->
+            <section class="view" id="notes">
+
+                <div class="section-heading">
+                    <p class="eyebrow">SAVE YOUR KNOWLEDGE</p>
+                    <h1>My Notes</h1>
+                    <p>Write, organize and revisit your notes.</p>
+                </div>
+
+                <article class="panel">
+
+                    <form id="noteForm">
+
+                        <input type="text" id="noteTitle"
+                            placeholder="Note title" required>
+
+                        <textarea id="noteContent"
+                            placeholder="Write your notes here..."
+                            rows="6" required></textarea>
+
+                        <button type="submit" class="primary-button">
+                            Save Note
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <input type="search" id="noteSearch"
+                    placeholder="Search your notes...">
+
+                <div id="notesList" class="notes-grid"></div>
+
+            </section>
+
+
+            <!-- SMART ASSISTANT -->
+            <section class="view" id="assistant">
+
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR STUDY COMPANION</p>
+                    <h1>Smart Study Assistant</h1>
+                    <p>Get study guidance and learning suggestions.</p>
+                </div>
+
+                <article class="panel assistant-panel">
+
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-message bot">
+                            Welcome to VIDYORA!
+
+                            I can help you with study planning,
+                            learning tips, productivity and
+                            general study guidance.
+
+                            What would you like help with?
+                        </div>
+                    </div>
+
+                    <form id="chatForm" class="chat-form">
+
+                        <input type="text" id="chatInput"
+                            placeholder="Ask your study question..."
+                            required>
+
+                        <button class="primary-button" type="submit">
+                            Send
+                        </button>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+
+            <!-- LEARNING LIBRARY -->
+            <section class="view" id="library">
+
+                <div class="section-heading">
+                    <p class="eyebrow">EXPLORE KNOWLEDGE</p>
+                    <h1>Learning Library</h1>
+                    <p>Discover concepts and educational resources.</p>
+                </div>
+
+                <input type="search" id="librarySearch"
+                    placeholder="Search topics and concepts...">
+
+                <div id="libraryList" class="library-grid"></div>
+
+                <article class="panel" id="conceptDetails">
+                    <h3>Select a learning topic</h3>
+                    <p>Your selected topic will appear here.</p>
+                </article>
+
+            </section>
+
+
+            <!-- QUIZ -->
+            <section class="view" id="quiz">
+
+                <div class="section-heading">
+                    <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+                    <h1>Quiz Center</h1>
+                    <p>Practice questions and improve your skills.</p>
+                </div>
+
+                <article class="panel">
+
+                    <div id="quizSetup">
+                        <h3>Choose Your Quiz</h3>
+
+                        <select id="quizCategory">
+                            <option value="Science">Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="General Knowledge">General Knowledge</option>
+                        </select>
+
+                        <button id="startQuiz"
+                            class="primary-button">
+                            Start Quiz
+                        </button>
+                    </div>
+
+                    <div id="quizArea" hidden>
+                        <div id="quizQuestion"></div>
+                        <div id="quizOptions"></div>
+
+                        <button id="nextQuestion"
+                            class="primary-button">
+                            Next Question
+                        </button>
+                    </div>
+
+                    <div id="quizResult" hidden></div>
+
+                </article>
+
+            </section>
+
+
+            <!-- VIRTUAL LABS -->
+            <section class="view" id="labs">
+
+                <div class="section-heading">
+                    <p class="eyebrow">LEARN BY EXPERIMENTING</p>
+                    <h1>Virtual Labs</h1>
+                    <p>Explore interactive educational simulations.</p>
+                </div>
+
+                <div id="labsList" class="labs-grid"></div>
+
+                <article class="panel" id="labWorkspace">
+                    <h3>Experiment Workspace</h3>
+                    <p>Select an experiment to get started.</p>
+                </article>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="view" id="analytics">
+
+                <div class="section-heading">
+                    <p class="eyebrow">MEASURE YOUR GROWTH</p>
+                    <h1>Learning Analytics</h1>
+                    <p>Understand your learning progress.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Tasks Completed</p>
+                        <h2 id="analyticsTasks">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Notes Created</p>
+                        <h2 id="analyticsNotes">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Quizzes Attempted</p>
+                        <h2 id="analyticsQuizzes">0</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Average Score</p>
+                        <h2 id="analyticsScore">0%</h2>
+                    </article>
+
+                </div>
+
+                <article class="panel">
+                    <h3>Learning Overview</h3>
+                    <div id="analyticsChart"></div>
+                </article>
+
+            </section>
+
+
+            <!-- PROFILE -->
+            <section class="view" id="profile">
+
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                    <h1>My Profile</h1>
+                    <p>Manage your learning preferences.</p>
+                </div>
+
+                <article class="panel">
+
+                    <form id="profileForm">
+
+                        <label for="profileName">Your Name</label>
+                        <input type="text" id="profileName"
+                            placeholder="Enter your name">
+
+                        <label for="profileClass">Class / Grade</label>
+                        <input type="text" id="profileClass"
+                            placeholder="Enter your class">
+
+                        <button class="primary-button" type="submit">
+                            Save Profile
+                        </button>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 VIDYORA. Learn Smarter. Grow Faster.</p>
+            <p>Made for curious minds. ✦</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- APPLICATION SCRIPTS -->
+
+<script src="data.js"></script>
+<script src="storage.js"></script>
+<script src="planner.js"></script>
+<script src="notes.js"></script>
+<script src="quiz.js"></script>
+<script src="lab.js"></script>
+<script src="analytics.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
